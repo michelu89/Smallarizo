@@ -58,7 +58,7 @@ jobs:
           key: vendor-${{ runner.os }}-${{ hashFiles('Scripts/build-*.sh', 'Scripts/common.sh', 'Scripts/versions.env', 'Rust/oxipng-ffi/Cargo.lock', 'Rust/oxipng-ffi/Cargo.toml', 'Rust/oxipng-ffi/src/**') }}
 
       - name: Build third-party libraries
-        run: Scripts/build-all.sh
+        run: /bin/zsh Scripts/build-all.sh
 
       - name: Package tests
         working-directory: Packages/SmallarizoKit

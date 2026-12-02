@@ -1,35 +1,64 @@
 name: CodeQL
 
 on:
-  push:
-    branches: [ main ]
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
+  push:
+    branches:
+      - main
   schedule:
     - cron: '0 4 * * 1'
 
+permissions: {}
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   analyze:
-    runs-on: macos-latest
+    name: Analyze (Swift)
+    runs-on: xcode-27
+    timeout-minutes: 120
     permissions:
-      security-events: write
       contents: read
+      security-events: write
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: github/codeql-action/init@v3
+      - name: Add Rust target
+        run: rustup target add x86_64-apple-darwin
+
+      - name: Install cbindgen
+        run: |
+          version=$(sed -n 's/^CBINDGEN_VERSION=//p' Scripts/versions.env)
+          cargo install cbindgen --version "$version" --locked
+
+      - name: Build third-party libraries
+        run: Scripts/build-all.sh
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: swift
           build-mode: manual
 
-      - name: Build
-        run: |
-          xcodebuild build \
-            -project Smallarizo.xcodeproj \
-            -scheme Smallarizo \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO
+      - name: Build app
+        run: >-
+          xcodebuild build
+          -project Smallarizo.xcodeproj
+          -scheme Smallarizo
+          -destination 'platform=macOS'
+          -derivedDataPath build/codeql
+          CODE_SIGNING_ALLOWED=NO
 
-      - uses: github/codeql-action/analyze@v3
+      - name: Analyze
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
-          category: "/language:swift"
+          category: /language:swift

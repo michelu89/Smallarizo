@@ -41,7 +41,7 @@ jobs:
           cargo install cbindgen --version "$version" --locked
 
       - name: Build third-party libraries
-        run: Scripts/build-all.sh
+        run: /bin/zsh Scripts/build-all.sh
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5

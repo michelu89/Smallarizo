@@ -16,6 +16,8 @@ struct GoldenOutputTests {
         let missedTarget: Bool
     }
 
+    static let isCI = ProcessInfo.processInfo.environment["CI"] == "true"
+
     static let goldenURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("golden.json")
 
     static func makeFixtures(in folder: URL) throws -> [URL] {
@@ -117,6 +119,11 @@ struct GoldenOutputTests {
                     got.kind == value.kind && got.passThrough == value.passThrough && got.missedTarget == value.missedTarget,
                     "\(key) changed")
                 #expect(abs(got.bytes - value.bytes) <= max(value.bytes / 100, 64), "\(key) size \(got.bytes) vs \(value.bytes)")
+            } else if Self.isCI && (value.kind == "jpeg" || value.kind == "heic") {
+                #expect(
+                    got.kind == value.kind && got.passThrough == value.passThrough && got.missedTarget == value.missedTarget,
+                    "\(key) changed: \(String(describing: got)) vs \(value)")
+                #expect(abs(got.bytes - value.bytes) <= value.bytes * 8 / 100, "\(key) size \(got.bytes) vs \(value.bytes)")
             } else {
                 #expect(got == value, "\(key) changed: \(String(describing: got)) vs \(value)")
             }

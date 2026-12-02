@@ -1,0 +1,487 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5A0000000000000000000011 /* CoreEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000021 /* CoreEngine */; };
+		5A0000000000000000000012 /* ImageEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000022 /* ImageEngine */; };
+		5A0000000000000000000013 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000023 /* Storage */; };
+		5A0000000000000000000014 /* DropKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000024 /* DropKit */; };
+		5A0000000000000000000016 /* PDFEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000026 /* PDFEngine */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5A00000000000000000000D2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5A0000000000000000000081 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5A0000000000000000000051;
+			remoteInfo = Smallarizo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		5A0000000000000000000001 /* Smallarizo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Smallarizo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0000000000000000000002 /* SmallarizoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SmallarizoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0000000000000000000074 /* SmallarizoKit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = SmallarizoKit; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		5A0000000000000000000031 /* Exceptions for "App" folder in "Smallarizo" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Supporting/Info.plist,
+			);
+			target = 5A0000000000000000000051 /* Smallarizo */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5A0000000000000000000041 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5A0000000000000000000031 /* Exceptions for "App" folder in "Smallarizo" target */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000042 /* AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5A0000000000000000000061 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A0000000000000000000011 /* CoreEngine in Frameworks */,
+				5A0000000000000000000012 /* ImageEngine in Frameworks */,
+				5A0000000000000000000013 /* Storage in Frameworks */,
+				5A0000000000000000000014 /* DropKit in Frameworks */,
+				5A0000000000000000000016 /* PDFEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000064 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5A0000000000000000000071 = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000041 /* App */,
+				5A0000000000000000000042 /* AppTests */,
+				5A0000000000000000000073 /* Packages */,
+				5A0000000000000000000072 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000072 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000001 /* Smallarizo.app */,
+				5A0000000000000000000002 /* SmallarizoTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5A0000000000000000000073 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				5A0000000000000000000074 /* SmallarizoKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5A0000000000000000000051 /* Smallarizo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A0000000000000000000091 /* Build configuration list for PBXNativeTarget "Smallarizo" */;
+			buildPhases = (
+				5A0000000000000000000062 /* Sources */,
+				5A0000000000000000000061 /* Frameworks */,
+				5A0000000000000000000063 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5A0000000000000000000041 /* App */,
+			);
+			name = Smallarizo;
+			packageProductDependencies = (
+				5A0000000000000000000021 /* CoreEngine */,
+				5A0000000000000000000022 /* ImageEngine */,
+				5A0000000000000000000023 /* Storage */,
+				5A0000000000000000000024 /* DropKit */,
+				5A0000000000000000000026 /* PDFEngine */,
+			);
+			productName = Smallarizo;
+			productReference = 5A0000000000000000000001 /* Smallarizo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5A0000000000000000000052 /* SmallarizoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A0000000000000000000093 /* Build configuration list for PBXNativeTarget "SmallarizoTests" */;
+			buildPhases = (
+				5A0000000000000000000065 /* Sources */,
+				5A0000000000000000000064 /* Frameworks */,
+				5A0000000000000000000066 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A00000000000000000000D1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5A0000000000000000000042 /* AppTests */,
+			);
+			name = SmallarizoTests;
+			productName = SmallarizoTests;
+			productReference = 5A0000000000000000000002 /* SmallarizoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5A0000000000000000000081 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					5A0000000000000000000051 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					5A0000000000000000000052 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 5A0000000000000000000051;
+					};
+				};
+			};
+			buildConfigurationList = 5A0000000000000000000092 /* Build configuration list for PBXProject "Smallarizo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				en,
+				Base,
+			);
+			mainGroup = 5A0000000000000000000071;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5A00000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SmallarizoKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5A0000000000000000000072 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A0000000000000000000051 /* Smallarizo */,
+				5A0000000000000000000052 /* SmallarizoTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5A0000000000000000000063 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000066 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5A0000000000000000000062 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A0000000000000000000065 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5A00000000000000000000D1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5A0000000000000000000051 /* Smallarizo */;
+			targetProxy = 5A00000000000000000000D2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5A00000000000000000000B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5A00000000000000000000B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		5A00000000000000000000B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Supporting/Smallarizo.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Supporting/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Smallarizo;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				OTHER_CODE_SIGN_FLAGS = "--options=runtime";
+				PRODUCT_BUNDLE_IDENTIFIER = app.smallarizo.mac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5A00000000000000000000B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Supporting/Smallarizo.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_DEBUG_DYLIB = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Supporting/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Smallarizo;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				OTHER_CODE_SIGN_FLAGS = "--options=runtime";
+				PRODUCT_BUNDLE_IDENTIFIER = app.smallarizo.mac;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		5A00000000000000000000B5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.smallarizo.mac.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Smallarizo.app/Contents/MacOS/Smallarizo";
+			};
+			name = Debug;
+		};
+		5A00000000000000000000B6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = app.smallarizo.mac.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Smallarizo.app/Contents/MacOS/Smallarizo";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5A0000000000000000000091 /* Build configuration list for PBXNativeTarget "Smallarizo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A00000000000000000000B3 /* Debug */,
+				5A00000000000000000000B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A0000000000000000000092 /* Build configuration list for PBXProject "Smallarizo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A00000000000000000000B1 /* Debug */,
+				5A00000000000000000000B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A0000000000000000000093 /* Build configuration list for PBXNativeTarget "SmallarizoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A00000000000000000000B5 /* Debug */,
+				5A00000000000000000000B6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		5A00000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SmallarizoKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SmallarizoKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5A0000000000000000000021 /* CoreEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A00000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SmallarizoKit" */;
+			productName = CoreEngine;
+		};
+		5A0000000000000000000022 /* ImageEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A00000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SmallarizoKit" */;
+			productName = ImageEngine;
+		};
+		5A0000000000000000000023 /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A00000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SmallarizoKit" */;
+			productName = Storage;
+		};
+		5A0000000000000000000024 /* DropKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A00000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SmallarizoKit" */;
+			productName = DropKit;
+		};
+		5A0000000000000000000026 /* PDFEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A00000000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SmallarizoKit" */;
+			productName = PDFEngine;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5A0000000000000000000081 /* Project object */;
+}

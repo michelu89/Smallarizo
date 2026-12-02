@@ -1,0 +1,2786 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ in total – too large for many mailboxes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammen %@ – das ist für viele Postfächer zu groß."
+          }
+        }
+      }
+    },
+    "%@ kept – WebP would be larger": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ behalten – WebP wäre größer"
+          }
+        }
+      }
+    },
+    "%@ not reachable – as small as possible": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nicht erreichbar – so klein wie möglich"
+          }
+        }
+      }
+    },
+    "%@ saved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gespart"
+          }
+        }
+      }
+    },
+    "%@ will be saved as PNG or JPEG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird als PNG oder JPEG gespeichert"
+          }
+        }
+      }
+    },
+    "%@, custom size": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, eigene Größe"
+          }
+        }
+      }
+    },
+    "%lld files ready": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Datei bereit"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Dateien bereit"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file ready"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files ready"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files skipped (format not supported): %@": {
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Datei übersprungen (Format nicht unterstützt): %@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Dateien übersprungen (Format nicht unterstützt): %@"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file skipped (format not supported): %@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files skipped (format not supported): %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von %lld fertig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld done"
+          }
+        }
+      }
+    },
+    "%lld pages from %lld files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Seiten aus %lld Dateien"
+          }
+        }
+      }
+    },
+    "%lld removed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld entfernt"
+          }
+        }
+      }
+    },
+    "%lld. %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld. %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld. %2$@"
+          }
+        }
+      }
+    },
+    "100%": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 %"
+          }
+        }
+      }
+    },
+    "200%": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "200 %"
+          }
+        }
+      }
+    },
+    "A new email could not be opened – choose your mail app in the share menu or drag the files into an email.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es konnte keine neue E-Mail geöffnet werden – wähle das Mail-Programm im Teilen-Menü oder zieh die Dateien in eine Mail."
+          }
+        }
+      }
+    },
+    "A slim handle shows where the drop area slides out. Clicking it opens or closes it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein schmaler Griff zeigt, wo die Ablagefläche ausfährt. Ein Klick darauf öffnet oder schließt sie."
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über"
+          }
+        }
+      }
+    },
+    "Add folder…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner hinzufügen…"
+          }
+        }
+      }
+    },
+    "Add more": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere hinzufügen"
+          }
+        }
+      }
+    },
+    "Advanced": {
+      "extractionState": "stale",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweitert"
+          }
+        }
+      }
+    },
+    "All done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig verkleinert"
+          }
+        }
+      }
+    },
+    "All files as one PDF – you choose order and size next.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Dateien als ein PDF – Reihenfolge und Größe wählst du gleich."
+          }
+        }
+      }
+    },
+    "Allow access": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff erlauben"
+          }
+        }
+      }
+    },
+    "Allowed folders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigegebene Ordner"
+          }
+        }
+      }
+    },
+    "Already optimal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "War schon optimal"
+          }
+        }
+      }
+    },
+    "Also next to each original, with “-small” in the name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlich neben dem jeweiligen Original, mit „-klein“ im Namen."
+          }
+        }
+      }
+    },
+    "Also saved in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzlich gespeichert in"
+          }
+        }
+      }
+    },
+    "Animated GIF": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animiertes GIF"
+          }
+        }
+      }
+    },
+    "Animated images: only the first frame goes into the PDF.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animierte Bilder: Nur das erste Bild kommt ins PDF."
+          }
+        }
+      }
+    },
+    "Animated – left unchanged": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animiert – unverändert gelassen"
+          }
+        }
+      }
+    },
+    "As good as possible up to %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So gut wie möglich bis %@"
+          }
+        }
+      }
+    },
+    "As good as possible up to 5 MB": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So gut wie möglich bis 5 MB"
+          }
+        }
+      }
+    },
+    "As soon as you drag an image, PDF or folder, the drop area slides out at the chosen position. Other files don't trigger it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobald du ein Bild, PDF oder einen Ordner ziehst, fährt an der gewählten Position die Ablagefläche aus. Andere Dateien lösen sie nicht aus."
+          }
+        }
+      }
+    },
+    "At most 2560 px, JPEG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchstens 2560 px, JPEG"
+          }
+        }
+      }
+    },
+    "Attach as they are": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trotzdem so anhängen"
+          }
+        }
+      }
+    },
+    "Automatic": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch"
+          }
+        }
+      }
+    },
+    "Automatic (recommended)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch (empfohlen)"
+          }
+        }
+      }
+    },
+    "Back to %@ (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zu %@ (%@)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "Before/after comparison": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorher-Nachher-Vergleich"
+          }
+        }
+      }
+    },
+    "Bottom": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unten"
+          }
+        }
+      }
+    },
+    "Bottom left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unten links"
+          }
+        }
+      }
+    },
+    "Bottom right": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unten rechts"
+          }
+        }
+      }
+    },
+    "Bundled library %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enthaltene Bibliothek %@"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        }
+      }
+    },
+    "Cancelled": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgebrochen"
+          }
+        }
+      }
+    },
+    "Change in System Settings …": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Systemeinstellungen ändern …"
+          }
+        }
+      }
+    },
+    "Change…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändern…"
+          }
+        }
+      }
+    },
+    "Choose": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswählen"
+          }
+        }
+      }
+    },
+    "Choose a goal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel wählen"
+          }
+        }
+      }
+    },
+    "Choose files…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien auswählen…"
+          }
+        }
+      }
+    },
+    "Choose folder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner wählen"
+          }
+        }
+      }
+    },
+    "Choose folder…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner wählen…"
+          }
+        }
+      }
+    },
+    "Choose images or PDFs, then pick a goal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder oder PDFs auswählen und danach das Ziel wählen"
+          }
+        }
+      }
+    },
+    "Choose images, PDFs or folders": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder, PDFs oder Ordner auswählen"
+          }
+        }
+      }
+    },
+    "Clear history": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf löschen"
+          }
+        }
+      }
+    },
+    "Clearly visible": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deutlich sichtbar"
+          }
+        }
+      }
+    },
+    "Click: before/after · Drag out to share · ⌥-click: loupe with zoom · Space: Quick Look": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klick: Vorher/Nachher · Herausziehen zum Teilen · ⌥-Klick: Lupe mit Zoom · Leertaste: Quick Look"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        }
+      }
+    },
+    "Combine into one PDF": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu einem PDF zusammenführen"
+          }
+        }
+      }
+    },
+    "Combined": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammengeführt"
+          }
+        }
+      }
+    },
+    "Compare": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleichen"
+          }
+        }
+      }
+    },
+    "Comparison – %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleich – %@"
+          }
+        }
+      }
+    },
+    "Compress again, but as %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nochmal verkleinern, aber als %@"
+          }
+        }
+      }
+    },
+    "Compression failed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komprimierung fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Converted because it gets much smaller": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umgewandelt, weil es so deutlich kleiner wird"
+          }
+        }
+      }
+    },
+    "Converted from %@ to %@: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umgewandelt von %@ in %@: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Converted from %1$@ to %2$@: %3$@"
+          }
+        }
+      }
+    },
+    "Converted losslessly, much smaller": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlustfrei umgewandelt, viel kleiner"
+          }
+        }
+      }
+    },
+    "Copy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieren"
+          }
+        }
+      }
+    },
+    "Copy (⌘C)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieren (⌘C)"
+          }
+        }
+      }
+    },
+    "Create PDF": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF erstellen"
+          }
+        }
+      }
+    },
+    "Custom size for “Fit to size”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigene Größe für „Auf Größe bringen“"
+          }
+        }
+      }
+    },
+    "Delete results now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnisse jetzt löschen"
+          }
+        }
+      }
+    },
+    "Destination folder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zielordner"
+          }
+        }
+      }
+    },
+    "Divider": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trennlinie"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        }
+      }
+    },
+    "Download from iCloud failed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden aus iCloud fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Downloading from iCloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lädt aus iCloud"
+          }
+        }
+      }
+    },
+    "Drag into another app to share.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Teilen in eine andere App ziehen."
+          }
+        }
+      }
+    },
+    "Drag out: all files at once": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herausziehen: alle Dateien auf einmal"
+          }
+        }
+      }
+    },
+    "Drags all files out at once.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zieht alle Dateien auf einmal heraus."
+          }
+        }
+      }
+    },
+    "Drop area and handle appear on the screen where you drag.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fläche und Griff erscheinen auf dem Bildschirm, auf dem du ziehst."
+          }
+        }
+      }
+    },
+    "Drop area and handle stay on the screen with the menu bar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fläche und Griff bleiben auf dem Bildschirm mit der Menüleiste."
+          }
+        }
+      }
+    },
+    "Drop here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier ablegen"
+          }
+        }
+      }
+    },
+    "Drop images here or click to choose images.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder hier ablegen oder klicken, um Bilder auszuwählen."
+          }
+        }
+      }
+    },
+    "Email": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-Mail"
+          }
+        }
+      }
+    },
+    "Email (under 5 MB)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-Mail (unter 5 MB)"
+          }
+        }
+      }
+    },
+    "Every file keeps its format. Saves less.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Datei bleibt in ihrem Format. Spart weniger."
+          }
+        }
+      }
+    },
+    "Examples": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beispiele"
+          }
+        }
+      }
+    },
+    "File format": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiformat"
+          }
+        }
+      }
+    },
+    "File type not supported": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateityp wird nicht unterstützt"
+          }
+        }
+      }
+    },
+    "Filled into the new email when you press “Email” below a result.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird beim Knopf „E-Mail“ unter einem Ergebnis in die neue Mail eingetragen."
+          }
+        }
+      }
+    },
+    "Fit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einpassen"
+          }
+        }
+      }
+    },
+    "Fit to size": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Größe bringen"
+          }
+        }
+      }
+    },
+    "Fixed target size": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feste Zielgröße"
+          }
+        }
+      }
+    },
+    "Folder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner"
+          }
+        }
+      }
+    },
+    "For SVG there is only “Automatic”: the graphic is cleaned up and stays perfectly sharp.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei SVG gibt es nur „Automatisch“: Die Grafik wird aufgeräumt und bleibt gestochen scharf."
+          }
+        }
+      }
+    },
+    "For sending": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Verschicken"
+          }
+        }
+      }
+    },
+    "For this image WebP is larger at the same quality, so it stays %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für dieses Bild ist WebP bei gleicher Qualität größer, deshalb bleibt es %@."
+          }
+        }
+      }
+    },
+    "For upload forms": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Upload-Formulare"
+          }
+        }
+      }
+    },
+    "Format not supported": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format wird nicht unterstützt"
+          }
+        }
+      }
+    },
+    "GIF will be saved as PNG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GIF wird als PNG gespeichert"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allgemein"
+          }
+        }
+      }
+    },
+    "Goal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel"
+          }
+        }
+      }
+    },
+    "History (24 hours)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf (24 Stunden)"
+          }
+        }
+      }
+    },
+    "If a file is not in an allowed folder, Smallarizo asks once.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liegt eine Datei in keinem freigegebenen Ordner, fragt Smallarizo einmalig nach."
+          }
+        }
+      }
+    },
+    "Image – becomes one page": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild – wird eine Seite"
+          }
+        }
+      }
+    },
+    "Images": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder"
+          }
+        }
+      }
+    },
+    "JPEG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG"
+          }
+        }
+      }
+    },
+    "JPEG so every mail app can open it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG, damit es jedes Mailprogramm öffnet"
+          }
+        }
+      }
+    },
+    "Keep file format": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiformat beibehalten"
+          }
+        }
+      }
+    },
+    "Keep original format": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Originalformat behalten"
+          }
+        }
+      }
+    },
+    "Keep ready to drag out only": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur zum Herausziehen bereithalten"
+          }
+        }
+      }
+    },
+    "Keyboard shortcut for the drop zone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tastenkürzel für die Ablagefläche"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache"
+          }
+        }
+      }
+    },
+    "Left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links"
+          }
+        }
+      }
+    },
+    "License": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lizenz"
+          }
+        }
+      }
+    },
+    "License (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lizenz (%@)"
+          }
+        }
+      }
+    },
+    "Location": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ablageort"
+          }
+        }
+      }
+    },
+    "Looks like the original": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieht aus wie das Original"
+          }
+        }
+      }
+    },
+    "Lossless": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlustfrei"
+          }
+        }
+      }
+    },
+    "Loupe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lupe"
+          }
+        }
+      }
+    },
+    "Main screen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hauptbildschirm"
+          }
+        }
+      }
+    },
+    "Move down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach unten"
+          }
+        }
+      }
+    },
+    "Move up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach oben"
+          }
+        }
+      }
+    },
+    "Much smaller, visibly softer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deutlich kleiner, sichtbar weicher"
+          }
+        }
+      }
+    },
+    "Multi-page TIFF – left unchanged": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehrseitiges TIFF – unverändert gelassen"
+          }
+        }
+      }
+    },
+    "New email with the files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue E-Mail mit den Dateien"
+          }
+        }
+      }
+    },
+    "New screenshots are compressed with “Automatic” and briefly offered at the screen edge. The original stays unchanged. Smallarizo only reads the chosen folder for this – never the clipboard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Bildschirmfotos werden mit „Automatisch“ verkleinert und kurz am Bildschirmrand angeboten. Das Original bleibt unverändert. Smallarizo liest dafür nur den gewählten Ordner – nie die Zwischenablage."
+          }
+        }
+      }
+    },
+    "New screenshots: offer at the edge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Bildschirmfotos am Rand anbieten"
+          }
+        }
+      }
+    },
+    "No access to the folder – the result is ready to drag out only.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Zugriff auf den Ordner – Ergebnis liegt nur zum Herausziehen bereit."
+          }
+        }
+      }
+    },
+    "No destination folder chosen – the result is ready to drag out only.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Zielordner gewählt – Ergebnis liegt nur zum Herausziehen bereit."
+          }
+        }
+      }
+    },
+    "No images or PDFs selected.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Bilder oder PDFs ausgewählt."
+          }
+        }
+      }
+    },
+    "No third-party libraries": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Fremdbibliotheken"
+          }
+        }
+      }
+    },
+    "No visible difference": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein sichtbarer Unterschied"
+          }
+        }
+      }
+    },
+    "Not enough free disk space for these files.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht genug freier Speicherplatz für diese Dateien."
+          }
+        }
+      }
+    },
+    "Not supported: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht unterstützt: %@"
+          }
+        }
+      }
+    },
+    "Note: PDF/A conformance may no longer be valid": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis: PDF/A-Kennzeichnung evtl. ungültig"
+          }
+        }
+      }
+    },
+    "Note: bookmarks of the original PDFs are not included.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis: Lesezeichen der Original-PDFs sind nicht enthalten."
+          }
+        }
+      }
+    },
+    "Note: only the first frame of animated images.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis: Von animierten Bildern nur das erste Bild."
+          }
+        }
+      }
+    },
+    "Note: the digital signature is no longer valid.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis: Die digitale Unterschrift ist nicht mehr gültig."
+          }
+        }
+      }
+    },
+    "Note: the new PDF has no password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis: Das neue PDF hat kein Passwort."
+          }
+        }
+      }
+    },
+    "Nothing compressed yet. Results from the last 24 hours appear here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts verkleinert. Ergebnisse der letzten 24 Stunden erscheinen hier."
+          }
+        }
+      }
+    },
+    "Notice (NOTICE)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinweis (NOTICE)"
+          }
+        }
+      }
+    },
+    "Now fits in %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passt jetzt in %@"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        }
+      }
+    },
+    "Only for “Fit to size”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur für „Auf Größe bringen“."
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen"
+          }
+        }
+      }
+    },
+    "Open at login": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Anmelden starten"
+          }
+        }
+      }
+    },
+    "Open results will be closed. They stay in the history for 24 hours.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die offenen Ergebnisse werden dabei geschlossen. Sie bleiben 24 Stunden im Verlauf."
+          }
+        }
+      }
+    },
+    "Open-source licences": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-Source-Lizenzen"
+          }
+        }
+      }
+    },
+    "Or drag the file out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oder Datei herausziehen"
+          }
+        }
+      }
+    },
+    "Or simply drag images and PDFs to the handle at the screen edge.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oder Bilder und PDFs einfach zum Griff am Bildschirmrand ziehen."
+          }
+        }
+      }
+    },
+    "Original": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original"
+          }
+        }
+      }
+    },
+    "Output format": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgabeformat"
+          }
+        }
+      }
+    },
+    "PDF – pages stay as they are": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF – Seiten bleiben, wie sie sind"
+          }
+        }
+      }
+    },
+    "PNG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PNG"
+          }
+        }
+      }
+    },
+    "PNG because the image has transparency or is a graphic": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PNG, weil das Bild Transparenz hat oder eine Grafik ist"
+          }
+        }
+      }
+    },
+    "PNG with transparency": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PNG mit Transparenz"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite %1$lld von %2$lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Page order – drag or use the arrows to change it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reihenfolge der Seiten – zum Ändern ziehen oder die Pfeile nutzen."
+          }
+        }
+      }
+    },
+    "Password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwort"
+          }
+        }
+      }
+    },
+    "Password protected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwortgeschützt"
+          }
+        }
+      }
+    },
+    "Password-protected PDFs: the new PDF has no password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwortgeschützte PDFs: Das neue PDF hat kein Passwort."
+          }
+        }
+      }
+    },
+    "Patents (PATENTS)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patente (PATENTS)"
+          }
+        }
+      }
+    },
+    "Photo without transparency, so JPEG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto ohne Transparenz, deshalb JPEG"
+          }
+        }
+      }
+    },
+    "Picks the smallest suitable format. TIFF and BMP become PNG or JPEG.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wählt das kleinste passende Format. TIFF und BMP werden zu PNG oder JPEG."
+          }
+        }
+      }
+    },
+    "Portal < 2 MB": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portal < 2 MB"
+          }
+        }
+      }
+    },
+    "Prefill recipient (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empfänger vorausfüllen (optional)"
+          }
+        }
+      }
+    },
+    "Quality: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qualität: %@"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        }
+      }
+    },
+    "Release to shrink": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loslassen zum Verkleinern"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
+          }
+        }
+      }
+    },
+    "Remove all": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle entfernen"
+          }
+        }
+      }
+    },
+    "Required notice": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pflichthinweis"
+          }
+        }
+      }
+    },
+    "Restart": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu starten"
+          }
+        }
+      }
+    },
+    "Restart Smallarizo?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallarizo neu starten?"
+          }
+        }
+      }
+    },
+    "Restart now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt neu starten"
+          }
+        }
+      }
+    },
+    "Result": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnis"
+          }
+        }
+      }
+    },
+    "Results": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnisse"
+          }
+        }
+      }
+    },
+    "Results are deleted after 24 hours; the folder stays under 2 GB.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnisse werden nach 24 Stunden gelöscht; der Ordner bleibt unter 2 GB."
+          }
+        }
+      }
+    },
+    "Right": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechts"
+          }
+        }
+      }
+    },
+    "SVG cleaned up – stays perfectly sharp": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SVG aufgeräumt – bleibt gestochen scharf"
+          }
+        }
+      }
+    },
+    "Same as system": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie System"
+          }
+        }
+      }
+    },
+    "Save as WebP for websites": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Webseiten als WebP speichern"
+          }
+        }
+      }
+    },
+    "Save location": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherort"
+          }
+        }
+      }
+    },
+    "Save next to the original (-small)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neben dem Original speichern (-klein)"
+          }
+        }
+      }
+    },
+    "Save to folder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Ordner speichern"
+          }
+        }
+      }
+    },
+    "Saved as %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als %@ gespeichert"
+          }
+        }
+      }
+    },
+    "Saved as %@, scaled to %lld px": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als %1$@, auf %2$lld px verkleinert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved as %1$@, scaled to %2$lld px"
+          }
+        }
+      }
+    },
+    "Saved as WebP for websites": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Webseiten als WebP gespeichert"
+          }
+        }
+      }
+    },
+    "Saved in “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeichert in „%@“"
+          }
+        }
+      }
+    },
+    "Saved next to the original: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neben dem Original gespeichert: %@"
+          }
+        }
+      }
+    },
+    "Saving": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichern"
+          }
+        }
+      }
+    },
+    "Scaled to %lld px": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf %lld px verkleinert"
+          }
+        }
+      }
+    },
+    "Screen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirm"
+          }
+        }
+      }
+    },
+    "Screenshots": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirmfotos"
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchen"
+          }
+        }
+      }
+    },
+    "Select a component": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komponente auswählen"
+          }
+        }
+      }
+    },
+    "Set your own size in Settings under “Saving”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die eigene Größe stellst du in den Einstellungen unter „Speichern“ ein."
+          }
+        }
+      }
+    },
+    "Settings…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen…"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilen"
+          }
+        }
+      }
+    },
+    "Share with other apps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit anderen Apps teilen"
+          }
+        }
+      }
+    },
+    "Sharing is not possible right now – please drag the result out.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilen ist gerade nicht möglich – bitte das Ergebnis herausziehen."
+          }
+        }
+      }
+    },
+    "Show drop zone while dragging": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fläche beim Ziehen zeigen"
+          }
+        }
+      }
+    },
+    "Show handle at the edge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Griff am Rand anzeigen"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder zeigen"
+          }
+        }
+      }
+    },
+    "Shrink ${files} (${preset})": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${files} verkleinern (${preset})"
+          }
+        }
+      }
+    },
+    "Shrink images": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder verkleinern"
+          }
+        }
+      }
+    },
+    "Shrink to 5 MB for email": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für E-Mail auf 5 MB bringen"
+          }
+        }
+      }
+    },
+    "Shrinking…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird verkleinert …"
+          }
+        }
+      }
+    },
+    "Shrinks images with Smallarizo – completely offline, originals stay untouched.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkleinert Bilder mit Smallarizo – vollständig offline, die Originale bleiben unverändert."
+          }
+        }
+      }
+    },
+    "Signed PDF – left unchanged": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signiertes PDF – unverändert gelassen"
+          }
+        }
+      }
+    },
+    "Signed PDFs: the digital signature is no longer valid in the new PDF.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterschriebene PDFs: Die digitale Unterschrift gilt im neuen PDF nicht mehr."
+          }
+        }
+      }
+    },
+    "Size": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größe"
+          }
+        }
+      }
+    },
+    "Size limit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zielgröße"
+          }
+        }
+      }
+    },
+    "Size limit for “Fit to size”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zielgröße für „Auf Größe bringen“"
+          }
+        }
+      }
+    },
+    "Size limit in MB": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zielgröße in MB"
+          }
+        }
+      }
+    },
+    "Slightly visible": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leicht sichtbar"
+          }
+        }
+      }
+    },
+    "Smallarizo": {
+      "shouldTranslate": false
+    },
+    "Smallarizo needs one-time access to this folder to save compressed files next to the originals.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallarizo braucht einmalig Zugriff auf diesen Ordner, um komprimierte Dateien neben den Originalen zu speichern."
+          }
+        }
+      }
+    },
+    "Smallarizo saves the shrunk files into this folder.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In diesen Ordner speichert Smallarizo die verkleinerten Dateien."
+          }
+        }
+      }
+    },
+    "Smallarizo works completely offline. Your images never leave this Mac, and your originals are never changed, moved or deleted.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallarizo arbeitet vollständig offline. Deine Bilder verlassen diesen Mac nicht, und deine Originale werden nie verändert, verschoben oder gelöscht."
+          }
+        }
+      }
+    },
+    "Smallarizo – open or close the drop area": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallarizo – Ablagefläche öffnen oder schließen"
+          }
+        }
+      }
+    },
+    "Smallarizo: drag images or PDFs here · Click: open or close": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallarizo: Bilder oder PDFs hierher ziehen · Klick: öffnen oder schließen"
+          }
+        }
+      }
+    },
+    "Smaller, no visible difference": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleiner, ohne sichtbaren Unterschied"
+          }
+        }
+      }
+    },
+    "Smallest files for websites. Not every app opens WebP.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleinste Dateien für Websites. Nicht jedes Programm öffnet WebP."
+          }
+        }
+      }
+    },
+    "Still image, much smaller as PNG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standbild, als PNG viel kleiner"
+          }
+        }
+      }
+    },
+    "TIFF": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TIFF"
+          }
+        }
+      }
+    },
+    "TIFF photo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TIFF-Foto"
+          }
+        }
+      }
+    },
+    "Takes effect after Smallarizo restarts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird nach dem Neustart von Smallarizo übernommen."
+          }
+        }
+      }
+    },
+    "The clipboard contains no image and no file.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Zwischenablage ist kein Bild und keine Datei."
+          }
+        }
+      }
+    },
+    "The file could not be read": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei konnte nicht gelesen werden"
+          }
+        }
+      }
+    },
+    "The files could not be combined.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Dateien konnten nicht zusammengeführt werden."
+          }
+        }
+      }
+    },
+    "The originals are combined and then compressed once.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es werden die Originale zusammengeführt und danach einmal verkleinert."
+          }
+        }
+      }
+    },
+    "The result could not be saved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnis konnte nicht gespeichert werden"
+          }
+        }
+      }
+    },
+    "The result for “%@” could not be saved.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ergebnis für „%@“ konnte nicht gespeichert werden."
+          }
+        }
+      }
+    },
+    "The result for “%@” was damaged and was not saved.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ergebnis für „%@“ war fehlerhaft und wurde nicht gespeichert."
+          }
+        }
+      }
+    },
+    "The screenshot folder can no longer be reached – automatic offering has been turned off.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Bildschirmfoto-Ordner ist nicht mehr erreichbar – das automatische Anbieten wurde ausgeschaltet."
+          }
+        }
+      }
+    },
+    "The screenshot folder cannot be watched – automatic offering has been turned off.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Bildschirmfoto-Ordner kann nicht beobachtet werden – das automatische Anbieten wurde ausgeschaltet."
+          }
+        }
+      }
+    },
+    "The screenshot folder was moved or deleted – automatic offering has been turned off.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Bildschirmfoto-Ordner wurde verschoben oder gelöscht – das automatische Anbieten wurde ausgeschaltet."
+          }
+        }
+      }
+    },
+    "Then over %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dann über %@"
+          }
+        }
+      }
+    },
+    "This is how much space Smallarizo has saved you so far.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So viel Speicher hat Smallarizo dir bisher gespart."
+          }
+        }
+      }
+    },
+    "This version uses Apple system frameworks only.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Version verwendet ausschließlich Apple-Systemframeworks."
+          }
+        }
+      }
+    },
+    "Tiny": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximal klein"
+          }
+        }
+      }
+    },
+    "Top": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben"
+          }
+        }
+      }
+    },
+    "Top left": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben links"
+          }
+        }
+      }
+    },
+    "Top right": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben rechts"
+          }
+        }
+      }
+    },
+    "Under 5 MB in total": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusammen unter 5 MB"
+          }
+        }
+      }
+    },
+    "Use better quality (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bessere Qualität nehmen (%@)"
+          }
+        }
+      }
+    },
+    "Use smaller version (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleinere Fassung nehmen (%@)"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "View original and result side by side": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original und Ergebnis nebeneinander ansehen"
+          }
+        }
+      }
+    },
+    "Was already under %@ – only optimised slightly": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "War schon unter %@ – nur leicht optimiert"
+          }
+        }
+      }
+    },
+    "WebP": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP"
+          }
+        }
+      }
+    },
+    "WebP (or JPEG if smaller)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP (oder JPEG, wenn kleiner)"
+          }
+        }
+      }
+    },
+    "Where does your Mac save screenshots? Smallarizo offers new screenshots from this folder for shrinking.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo speichert dein Mac Bildschirmfotos? Smallarizo bietet neue Bildschirmfotos aus diesem Ordner zum Verkleinern an."
+          }
+        }
+      }
+    },
+    "Where it appears": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position am Bildschirm"
+          }
+        }
+      }
+    },
+    "Will be saved as WebP": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird als WebP gespeichert"
+          }
+        }
+      }
+    },
+    "With the mouse": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit der Maus"
+          }
+        }
+      }
+    },
+    "Wrong password": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falsches Passwort"
+          }
+        }
+      }
+    },
+    "Wrong password for “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falsches Passwort für „%@“"
+          }
+        }
+      }
+    },
+    "Zoom": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        }
+      }
+    },
+    "Zoom to 100 % or 200 % with the loupe": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit der Lupe auf 100 % oder 200 % vergrößern"
+          }
+        }
+      }
+    },
+    "name@example.com": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "name@beispiel.de"
+          }
+        }
+      }
+    },
+    "stays GIF": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bleibt GIF"
+          }
+        }
+      }
+    },
+    "“%@” is password protected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist passwortgeschützt"
+          }
+        }
+      }
+    },
+    "⌃⌥ Space": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌃⌥ Leertaste"
+          }
+        }
+      }
+    },
+    "⌘V pastes an image from the clipboard": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘V fügt ein Bild aus der Zwischenablage ein"
+          }
+        }
+      }
+    },
+    "✎ custom size – change it in Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✎ eigene Größe – änderbar in den Einstellungen"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

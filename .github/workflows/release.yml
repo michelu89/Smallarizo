@@ -1,0 +1,212 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, for example 1.2.0
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: xcode-27
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ inputs.version }}
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    outputs:
+      previous-tag: ${{ steps.version.outputs.previous }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Check version
+        id: version
+        run: |
+          if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Version must look like 1.2.0"
+            exit 1
+          fi
+          if git rev-parse --quiet --verify "refs/tags/v$VERSION" >/dev/null; then
+            echo "::error::Tag v$VERSION already exists"
+            exit 1
+          fi
+          previous=$(git tag --list 'v*' --sort=-v:refname | head -n 1)
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          echo "Releasing v$VERSION, previous tag: ${previous:-none}"
+
+      - name: Add Rust target
+        run: rustup target add x86_64-apple-darwin
+
+      - name: Install cbindgen
+        run: |
+          version=$(sed -n 's/^CBINDGEN_VERSION=//p' Scripts/versions.env)
+          cargo install cbindgen --version "$version" --locked
+
+      - name: Build third-party libraries
+        run: Scripts/build-all.sh
+
+      - name: Package tests
+        working-directory: Packages/SmallarizoKit
+        run: swift test
+
+      - name: Build app tests
+        run: >-
+          xcodebuild build-for-testing
+          -project Smallarizo.xcodeproj
+          -scheme Smallarizo
+          -destination 'platform=macOS'
+          -derivedDataPath build/derived
+          ENABLE_HARDENED_RUNTIME=NO
+          OTHER_CODE_SIGN_FLAGS=
+
+      - name: App tests
+        run: >-
+          xcodebuild test-without-building
+          -xctestrun "$(ls build/derived/Build/Products/*.xctestrun | head -n 1)"
+          -destination 'platform=macOS'
+
+      - name: Check localization
+        run: python3 Scripts/check-localization.py build/derived
+
+      - name: Build release
+        run: >-
+          xcodebuild build
+          -project Smallarizo.xcodeproj
+          -scheme Smallarizo
+          -configuration Release
+          -destination 'platform=macOS'
+          -derivedDataPath build/release
+          MARKETING_VERSION="$VERSION"
+          CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+
+      - name: Verify app version
+        run: |
+          app=build/release/Build/Products/Release/Smallarizo.app
+          shown=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
+          build=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")
+          echo "App version $shown ($build)"
+          if [[ "$shown" != "$VERSION" || "$build" != "$GITHUB_RUN_NUMBER" ]]; then
+            echo "::error::App version $shown ($build) does not match $VERSION ($GITHUB_RUN_NUMBER)"
+            exit 1
+          fi
+          codesign --verify --deep --strict --verbose=2 "$app"
+
+      - name: Create disk image
+        run: Scripts/make-dmg.sh build/release/Build/Products/Release/Smallarizo.app "$VERSION" dist
+
+      - name: Upload disk image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-dmg
+          path: dist/*
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Package app tests
+        run: |
+          mkdir -p dist-tests
+          tar -czf dist-tests/app-tests.tar.gz -C build/derived/Build Products
+
+      - name: Upload app tests
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-tests
+          path: dist-tests/app-tests.tar.gz
+          retention-days: 3
+          if-no-files-found: error
+
+  macos-26:
+    name: Run on macOS 26
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ inputs.version }}
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download disk image
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-dmg
+          path: dist
+
+      - name: Download app tests
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: app-tests
+          path: dist-tests
+
+      - name: Launch check from the disk image
+        run: |
+          sw_vers
+          (cd dist && shasum -a 256 -c "Smallarizo-$VERSION.dmg.sha256")
+          mount=$(mktemp -d)
+          hdiutil attach -nobrowse -readonly -mountpoint "$mount" "dist/Smallarizo-$VERSION.dmg"
+          ditto "$mount/Smallarizo.app" check/Smallarizo.app
+          hdiutil detach "$mount"
+          shown=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' check/Smallarizo.app/Contents/Info.plist)
+          if [[ "$shown" != "$VERSION" ]]; then
+            echo "::error::Disk image contains version $shown instead of $VERSION"
+            exit 1
+          fi
+          Scripts/check-launch.sh check/Smallarizo.app
+
+      - name: App tests built with Xcode 27
+        run: |
+          mkdir -p build/derived/Build
+          tar -xzf dist-tests/app-tests.tar.gz -C build/derived/Build
+          xcodebuild test-without-building \
+            -xctestrun "$(ls build/derived/Build/Products/*.xctestrun | head -n 1)" \
+            -destination 'platform=macOS'
+
+  publish:
+    name: Publish pre-release
+    needs:
+      - build
+      - macos-26
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+      PREVIOUS_TAG: ${{ needs.build.outputs.previous-tag }}
+      TARGET_SHA: ${{ github.sha }}
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download disk image
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-dmg
+          path: dist
+
+      - name: Create tag and pre-release
+        run: |
+          args=(--prerelease --generate-notes --target "$TARGET_SHA" --title "Smallarizo $VERSION")
+          if [[ -n "$PREVIOUS_TAG" ]]; then
+            args+=(--notes-start-tag "$PREVIOUS_TAG")
+          fi
+          gh release create "v$VERSION" "${args[@]}" dist/*

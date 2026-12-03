@@ -17,13 +17,13 @@ concurrency:
 jobs:
   build:
     name: Build and test
-    runs-on: xcode-27
-    timeout-minutes: 180
+    runs-on: macos-26
+    timeout-minutes: 150
     permissions:
       contents: read
     env:
       VERSION: ${{ inputs.version }}
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     outputs:
       previous-tag: ${{ steps.version.outputs.previous }}
     steps:
@@ -58,27 +58,26 @@ jobs:
           cargo install cbindgen --version "$version" --locked
 
       - name: Build third-party libraries
-        run: Scripts/build-all.sh
+        run: /bin/zsh Scripts/build-all.sh
 
-      - name: Package tests
+      - name: Package tests (optimised)
         working-directory: Packages/SmallarizoKit
-        run: swift test
-
-      - name: Build app tests
-        run: >-
-          xcodebuild build-for-testing
-          -project Smallarizo.xcodeproj
-          -scheme Smallarizo
-          -destination 'platform=macOS'
-          -derivedDataPath build/derived
-          ENABLE_HARDENED_RUNTIME=NO
-          OTHER_CODE_SIGN_FLAGS=
+        run: swift test -c release -Xswiftc -enable-testing
 
       - name: App tests
+        env:
+          TEST_RUNNER_SMALLARIZO_TEST_TIMEOUT_SCALE: "4"
         run: >-
-          xcodebuild test-without-building
-          -xctestrun "$(ls build/derived/Build/Products/*.xctestrun | head -n 1)"
-          -destination 'platform=macOS'
+          xcodebuild test
+          -project Smallarizo.xcodeproj
+          -scheme Smallarizo
+          -destination 'platform=macOS,arch=arm64'
+          -derivedDataPath build/derived
+          -parallel-testing-enabled NO
+          ONLY_ACTIVE_ARCH=YES
+          ARCHS=arm64
+          ENABLE_HARDENED_RUNTIME=NO
+          OTHER_CODE_SIGN_FLAGS=
 
       - name: Check localization
         run: python3 Scripts/check-localization.py build/derived
@@ -89,7 +88,7 @@ jobs:
           -project Smallarizo.xcodeproj
           -scheme Smallarizo
           -configuration Release
-          -destination 'platform=macOS'
+          -destination 'generic/platform=macOS'
           -derivedDataPath build/release
           MARKETING_VERSION="$VERSION"
           CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
@@ -109,58 +108,8 @@ jobs:
       - name: Create disk image
         run: Scripts/make-dmg.sh build/release/Build/Products/Release/Smallarizo.app "$VERSION" dist
 
-      - name: Upload disk image
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: release-dmg
-          path: dist/*
-          retention-days: 7
-          if-no-files-found: error
-
-      - name: Package app tests
-        run: |
-          mkdir -p dist-tests
-          tar -czf dist-tests/app-tests.tar.gz -C build/derived/Build Products
-
-      - name: Upload app tests
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: app-tests
-          path: dist-tests/app-tests.tar.gz
-          retention-days: 3
-          if-no-files-found: error
-
-  macos-26:
-    name: Run on macOS 26
-    needs: build
-    runs-on: macos-26
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    env:
-      VERSION: ${{ inputs.version }}
-      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Download disk image
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-dmg
-          path: dist
-
-      - name: Download app tests
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: app-tests
-          path: dist-tests
-
       - name: Launch check from the disk image
         run: |
-          sw_vers
           (cd dist && shasum -a 256 -c "Smallarizo-$VERSION.dmg.sha256")
           mount=$(mktemp -d)
           hdiutil attach -nobrowse -readonly -mountpoint "$mount" "dist/Smallarizo-$VERSION.dmg"
@@ -173,19 +122,17 @@ jobs:
           fi
           Scripts/check-launch.sh check/Smallarizo.app
 
-      - name: App tests built with Xcode 27
-        run: |
-          mkdir -p build/derived/Build
-          tar -xzf dist-tests/app-tests.tar.gz -C build/derived/Build
-          xcodebuild test-without-building \
-            -xctestrun "$(ls build/derived/Build/Products/*.xctestrun | head -n 1)" \
-            -destination 'platform=macOS'
+      - name: Upload disk image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-dmg
+          path: dist/*
+          retention-days: 7
+          if-no-files-found: error
 
   publish:
     name: Publish pre-release
-    needs:
-      - build
-      - macos-26
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

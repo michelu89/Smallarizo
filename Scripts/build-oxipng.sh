@@ -5,7 +5,7 @@ export CARGO_TARGET_DIR="$BUILD/oxipng-target"
 
 fetch "$OXIPNG_REPO" "$OXIPNG_TAG" "$OXIPNG_COMMIT" "$BUILD/oxipng-src"
 
-(cd "$CRATE" && cargo generate-lockfile --quiet 2>/dev/null || true)
+[[ -f "$CRATE/Cargo.lock" ]] || (cd "$CRATE" && cargo generate-lockfile --quiet)
 python3 "$ROOT/Scripts/check-crate-licenses.py" "$CRATE"
 
 libs=()

@@ -237,7 +237,8 @@ final class QPDFSession {
         if info.has_smask != 0, resized, var mask = samples(index: index, smask: true) {
             let mw = Int(info.smask_width), mh = Int(info.smask_height)
             guard mask.count >= mw * mh, mw > 0, mh > 0 else { return }
-            let tw = max(1, Int((Double(mw) * scale).rounded())), th = max(1, Int((Double(mh) * scale).rounded()))
+            let tw: Int = max(1, Int((Double(mw) * scale).rounded()))
+            let th: Int = max(1, Int((Double(mh) * scale).rounded()))
             mask = PixelScaler.scale(mask, width: mw, height: mh, components: 1, to: tw, th)
             mask.withUnsafeBufferPointer { _ = smz_pdf_replace_smask(handle, index, $0.baseAddress, $0.count, Int32(tw), Int32(th)) }
         }
@@ -314,9 +315,16 @@ enum PixelScaler {
     }
 
     static func toGrey(_ rgb: [UInt8]) -> [UInt8] {
-        (0..<(rgb.count / 3)).map { i in
-            UInt8((Int(rgb[i * 3]) * 299 + Int(rgb[i * 3 + 1]) * 587 + Int(rgb[i * 3 + 2]) * 114) / 1000)
+        let count = rgb.count / 3
+        var grey = [UInt8](repeating: 0, count: count)
+        for i in 0..<count {
+            let r: Int = Int(rgb[i * 3])
+            let g: Int = Int(rgb[i * 3 + 1])
+            let b: Int = Int(rgb[i * 3 + 2])
+            let sum: Int = r * 299 + g * 587 + b * 114
+            grey[i] = UInt8(sum / 1000)
         }
+        return grey
     }
 
     static func makeImage(_ pixels: [UInt8], width: Int, height: Int, components: Int) -> CGImage? {

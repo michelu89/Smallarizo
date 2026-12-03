@@ -30,7 +30,7 @@ var targets: [Target] = [
     .testTarget(name: "ImageEngineTests", dependencies: ["ImageEngine", "CoreEngine", "TestSupport"]),
     .testTarget(name: "PDFEngineTests", dependencies: ["PDFEngine", "CoreEngine", "TestSupport"]),
     .testTarget(
-        name: "RegressionTests", dependencies: ["ImageEngine", "PDFEngine", "CoreEngine", "Storage", "TestSupport"], exclude: ["golden.json"]),
+        name: "RegressionTests", dependencies: ["ImageEngine", "PDFEngine", "CoreEngine", "Storage", "TestSupport"], exclude: ["golden.json", "golden-traits.json"]),
 ]
 if hasWebP { targets.append(.binaryTarget(name: "WebP", path: "../../Vendor/WebP.xcframework")) }
 if hasOxiPNG { targets.append(.binaryTarget(name: "OxiPNG", path: "../../Vendor/OxiPNG.xcframework")) }

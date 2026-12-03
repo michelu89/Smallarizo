@@ -22,6 +22,11 @@ step() {
 step "libwebp" WebP build-libwebp.sh
 step "oxipng" OxiPNG build-oxipng.sh
 step "qpdf + libjpeg-turbo" QPDF build-qpdf.sh
+if [[ ! -f "$BUILD/rust-crates.json" ]]; then
+  echo "== Rust crate licences …"
+  python3 "$ROOT/Scripts/check-crate-licenses.py" "$ROOT/Rust/oxipng-ffi" \
+    || { echo "ERROR in step: Rust crate licences (check-crate-licenses.py)" >&2; exit 1; }
+fi
 echo "== License list …"
 "$ROOT/Scripts/gen-licenses.sh" || { echo "ERROR in step: license list (gen-licenses.sh)" >&2; exit 1; }
 echo "done. Vendor: $(ls "$VENDOR" | tr '\n' ' ')"

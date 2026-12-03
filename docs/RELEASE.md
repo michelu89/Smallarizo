@@ -9,7 +9,7 @@
    - builds the release with `MARKETING_VERSION = <version>` and `CURRENT_PROJECT_VERSION = <run number>`, so Settings → About shows exactly this version,
    - verifies the version and the signature of the app,
    - creates `Smallarizo-<version>.dmg` (app plus a link to Applications) and `Smallarizo-<version>.dmg.sha256`,
-   - checks on a macOS 26 runner that the app from the disk image has the right version, launches and loads all libraries, and runs the app tests built with Xcode 27 there,
+   - checks that the app from the disk image has the right version, launches and loads all libraries,
    - creates the tag `v<version>` and a **pre-release** with release notes generated since the previous tag (pre-releases included), with the disk image and checksum attached.
 3. Check the pre-release on GitHub. When it is good, edit it and untick “Set as a pre-release” to publish it as the latest release.
 
@@ -17,13 +17,18 @@ The version in the project (`MARKETING_VERSION` in Xcode) is not changed by the 
 
 ## Continuous integration
 
-Every pull request and every push to `main` runs `.github/workflows/ci.yml`:
+Every pull request and every push to `main` runs `.github/workflows/ci.yml`.
 
-- **Build and test** on a macOS runner with Xcode 27: third-party libraries (cached), package tests, app tests, localization check, release build. The app is uploaded as a ZIP artifact of the run (kept for 14 days).
-- **Run on macOS 26** (the minimum system): launch check of the built app (`Scripts/check-launch.sh`: signature, minimum system of every binary, app keeps running), the app tests built with Xcode 27, and the package tests compiled with Xcode 26 (without the golden test, whose reference outputs come from the macOS 27 encoders).
+The macOS jobs run on the `macos-26` runner with Xcode 26.6:
+
+- **Third-party libraries** builds libwebp, oxipng and qpdf only when the cache misses and saves the cache right after building.
+- **Package tests** (optimised build, including the golden test) and **App tests** (arm64, serial, with a timeout factor for slower runners) run in parallel.
+- **Release build** builds the universal app, runs the launch check (`Scripts/check-launch.sh`) and uploads it as a ZIP artifact (kept for 14 days).
 - **zizmor** checks the workflows for security problems and reports to code scanning.
 - **OSV scan** checks all lockfiles (Rust crates) and, through `Scripts/check-native-vulnerabilities.py`, the pinned commits of libwebp, oxipng, qpdf and libjpeg-turbo against the OSV database.
 - **Dependency review** (pull requests only) fails on new dependencies with high-severity vulnerabilities or licenses that are not GPL-3.0 compatible.
+
+CodeQL (`.github/workflows/codeql.yml`) analyses the Swift code on every push to `main`, once a week and on pull requests that change Swift, C/C++ or Rust files.
 
 Dependabot (`.github/dependabot.yml`) proposes updates for the pinned actions and the Rust crates once a week.
 
@@ -44,7 +49,7 @@ Afterwards `App/Resources/ThirdPartyLicenses.json` must match the bundled librar
 ### 3. Tests
 
 ```sh
-cd Packages/SmallarizoKit && swift test && cd ../..
+cd Packages/SmallarizoKit && swift test -c release -Xswiftc -enable-testing && cd ../..
 xcodebuild test -project Smallarizo.xcodeproj -scheme Smallarizo -destination 'platform=macOS' ENABLE_HARDENED_RUNTIME=NO OTHER_CODE_SIGN_FLAGS=
 ```
 

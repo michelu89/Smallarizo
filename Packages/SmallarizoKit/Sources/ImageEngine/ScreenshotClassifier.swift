@@ -100,14 +100,19 @@ public enum ScreenshotClassifier {
         pixels.withUnsafeBytes { raw in
             let p = raw.bindMemory(to: UInt32.self)
             func luma(_ v: UInt32) -> Int {
-                let r = Int(v & 0xFF), g = Int((v >> 8) & 0xFF), b = Int((v >> 16) & 0xFF)
-                return (r * 299 + g * 587 + b * 114) / 1000
+                let r: Int = Int(v & 0xFF)
+                let g: Int = Int((v >> 8) & 0xFF)
+                let b: Int = Int((v >> 16) & 0xFF)
+                let sum: Int = r * 299 + g * 587 + b * 114
+                return sum / 1000
             }
             for y in 0..<h {
                 for x in 0..<w {
                     let v = p[y * w + x]
                     if colors.count <= 65_536 { colors.insert(v) }
-                    for n in [x + 1 < w ? p[y * w + x + 1] : nil, y + 1 < h ? p[(y + 1) * w + x] : nil] {
+                    let right: UInt32? = x + 1 < w ? p[y * w + x + 1] : nil
+                    let below: UInt32? = y + 1 < h ? p[(y + 1) * w + x] : nil
+                    for n in [right, below] {
                         guard let n else { continue }
                         pairs += 1
                         if n == v { identical += 1; continue }

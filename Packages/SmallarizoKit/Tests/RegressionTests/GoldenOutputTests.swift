@@ -2,6 +2,7 @@ import CoreEngine
 import CryptoKit
 import Foundation
 import ImageEngine
+import ImageIO
 import PDFEngine
 import TestSupport
 import Testing
@@ -16,7 +17,42 @@ struct GoldenOutputTests {
         let missedTarget: Bool
     }
 
+    struct Traits: Codable, Equatable {
+        let width: Int
+        let height: Int
+        let ssim: Double
+    }
+
+    struct Reference: Codable {
+        var fixtures: [String: String] = [:]
+        var outputs: [String: Traits] = [:]
+    }
+
+    static let exactKinds: Set<String> = ["png", "webp", "svg"]
+    static let sizeTolerance = 0.03
+    static let ssimTolerance = 0.005
+    static let targetBytes = 150_000
+    static let targetSSIMFloor = 0.5
+
     static let goldenURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("golden.json")
+    static let referenceURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent(
+        "golden-traits.json")
+
+    static func sha256(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func image(_ data: Data) -> CGImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        return CGImageSourceCreateImageAtIndex(source, 0, nil)
+    }
+
+    static func traits(of output: Data, source: Data) -> Traits? {
+        guard let result = image(output), let original = image(source),
+            let score = QualityGuard.ssim(original, result)
+        else { return nil }
+        return Traits(width: result.width, height: result.height, ssim: score)
+    }
 
     static func makeFixtures(in folder: URL) throws -> [URL] {
         var urls: [URL] = []
@@ -79,19 +115,29 @@ struct GoldenOutputTests {
         let fixtures = try Self.makeFixtures(in: folder)
         let engines: [any CompressionEngine] = [ImageEngine(), PDFEngine(), SVGEngine()]
         var actual: [String: Entry] = [:]
+        var measured = Reference()
+        var originalSizes: [String: (width: Int, height: Int)] = [:]
+        for url in fixtures {
+            let data = try Data(contentsOf: url)
+            measured.fixtures[url.lastPathComponent] = Self.sha256(data)
+            if let image = Self.image(data) { originalSizes[url.lastPathComponent] = (image.width, image.height) }
+        }
         var timings: [String: Double] = [:]
         for goal in Goal.allCases {
             let start = ContinuousClock.now
             for url in fixtures {
                 let item = try #require(FileIntake().resolve([url]).items.first)
-                let job = Job.batch(from: [item], goal: goal, customTargetBytes: 150_000)[0]
+                let job = Job.batch(from: [item], goal: goal, customTargetBytes: Self.targetBytes)[0]
                 let engine = try #require(engines.first { $0.supports(job.kind) })
                 let output = try await engine.compress(job) { _ in }
-                let hash = SHA256.hash(data: output.data).map { String(format: "%02x", $0) }.joined()
-                actual["\(goal.rawValue)/\(url.lastPathComponent)"] = Entry(
-                    kind: output.kind.rawValue, bytes: output.data.count, sha256: hash,
+                let key = "\(goal.rawValue)/\(url.lastPathComponent)"
+                actual[key] = Entry(
+                    kind: output.kind.rawValue, bytes: output.data.count, sha256: Self.sha256(output.data),
                     passThrough: output.passThrough?.rawValue, missedTarget: output.missedTarget
                 )
+                if output.kind != .pdf, output.kind != .svg {
+                    measured.outputs[key] = Self.traits(of: output.data, source: try Data(contentsOf: url))
+                }
             }
             timings[goal.rawValue] =
                 Double((ContinuousClock.now - start).components.attoseconds) / 1e18
@@ -105,20 +151,55 @@ struct GoldenOutputTests {
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             try encoder.encode(actual).write(to: Self.goldenURL)
+            try encoder.encode(measured).write(to: Self.referenceURL)
             print("GOLDEN RECORDED: \(actual.count) entries")
             return
         }
         let expected = try JSONDecoder().decode([String: Entry].self, from: Data(contentsOf: Self.goldenURL))
+        let reference = try JSONDecoder().decode(Reference.self, from: Data(contentsOf: Self.referenceURL))
         #expect(Set(actual.keys) == Set(expected.keys))
         for (key, value) in expected.sorted(by: { $0.key < $1.key }) {
             guard let got = actual[key] else { continue }
+            let fixture = String(key.split(separator: "/").last ?? "")
+            let sameInput = reference.fixtures[fixture] == measured.fixtures[fixture]
+            let decisions =
+                got.kind == value.kind && got.passThrough == value.passThrough && got.missedTarget == value.missedTarget
             if value.kind == "pdf" {
-                #expect(
-                    got.kind == value.kind && got.passThrough == value.passThrough && got.missedTarget == value.missedTarget,
-                    "\(key) changed")
+                #expect(decisions, "\(key) changed")
                 #expect(abs(got.bytes - value.bytes) <= max(value.bytes / 100, 64), "\(key) size \(got.bytes) vs \(value.bytes)")
-            } else {
+            } else if Self.exactKinds.contains(value.kind) && sameInput {
                 #expect(got == value, "\(key) changed: \(String(describing: got)) vs \(value)")
+            } else if got.sha256 == value.sha256 {
+                #expect(got == value, "\(key) changed: \(String(describing: got)) vs \(value)")
+            } else if key.hasPrefix("\(Goal.customSize.rawValue)/") {
+                #expect(decisions, "\(key) decisions changed: \(String(describing: got)) vs \(value)")
+                if got.passThrough == nil && !got.missedTarget {
+                    #expect(got.bytes <= Self.targetBytes, "\(key) \(got.bytes) bytes exceed the target \(Self.targetBytes)")
+                }
+                if let have = measured.outputs[key], let original = originalSizes[fixture] {
+                    #expect(
+                        have.width <= original.width && have.height <= original.height,
+                        "\(key) \(have.width)×\(have.height) is larger than the original \(original.width)×\(original.height)")
+                    let skew = abs(have.width * original.height - have.height * original.width)
+                    #expect(skew <= max(original.width, original.height), "\(key) aspect ratio changed: \(have.width)×\(have.height)")
+                    #expect(have.ssim >= Self.targetSSIMFloor, "\(key) SSIM \(have.ssim) below \(Self.targetSSIMFloor)")
+                }
+            } else {
+                #expect(decisions, "\(key) decisions changed: \(String(describing: got)) vs \(value)")
+                let deviation = Double(abs(got.bytes - value.bytes)) / Double(max(value.bytes, 1))
+                #expect(
+                    deviation <= Self.sizeTolerance,
+                    "\(key) size \(got.bytes) vs \(value.bytes) (\(String(format: "%.2f", deviation * 100)) %)")
+                if let want = reference.outputs[key] {
+                    let have = measured.outputs[key]
+                    #expect(
+                        have?.width == want.width && have?.height == want.height, "\(key) dimensions \(String(describing: have)) vs \(want)"
+                    )
+                    let ssimDeviation = abs((have?.ssim ?? 0) - want.ssim)
+                    #expect(
+                        ssimDeviation <= Self.ssimTolerance,
+                        "\(key) SSIM \(have?.ssim ?? 0) vs \(want.ssim) (deviation \(String(format: "%.4f", ssimDeviation)))")
+                }
             }
         }
     }

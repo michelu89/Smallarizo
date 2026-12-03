@@ -31,6 +31,8 @@ struct GoldenOutputTests {
     static let exactKinds: Set<String> = ["png", "webp", "svg"]
     static let sizeTolerance = 0.03
     static let ssimTolerance = 0.005
+    static let targetBytes = 150_000
+    static let targetSSIMFloor = 0.5
 
     static let goldenURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("golden.json")
     static let referenceURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent(
@@ -114,13 +116,18 @@ struct GoldenOutputTests {
         let engines: [any CompressionEngine] = [ImageEngine(), PDFEngine(), SVGEngine()]
         var actual: [String: Entry] = [:]
         var measured = Reference()
-        for url in fixtures { measured.fixtures[url.lastPathComponent] = Self.sha256(try Data(contentsOf: url)) }
+        var originalSizes: [String: (width: Int, height: Int)] = [:]
+        for url in fixtures {
+            let data = try Data(contentsOf: url)
+            measured.fixtures[url.lastPathComponent] = Self.sha256(data)
+            if let image = Self.image(data) { originalSizes[url.lastPathComponent] = (image.width, image.height) }
+        }
         var timings: [String: Double] = [:]
         for goal in Goal.allCases {
             let start = ContinuousClock.now
             for url in fixtures {
                 let item = try #require(FileIntake().resolve([url]).items.first)
-                let job = Job.batch(from: [item], goal: goal, customTargetBytes: 150_000)[0]
+                let job = Job.batch(from: [item], goal: goal, customTargetBytes: Self.targetBytes)[0]
                 let engine = try #require(engines.first { $0.supports(job.kind) })
                 let output = try await engine.compress(job) { _ in }
                 let key = "\(goal.rawValue)/\(url.lastPathComponent)"
@@ -162,6 +169,21 @@ struct GoldenOutputTests {
                 #expect(abs(got.bytes - value.bytes) <= max(value.bytes / 100, 64), "\(key) size \(got.bytes) vs \(value.bytes)")
             } else if Self.exactKinds.contains(value.kind) && sameInput {
                 #expect(got == value, "\(key) changed: \(String(describing: got)) vs \(value)")
+            } else if got.sha256 == value.sha256 {
+                #expect(got == value, "\(key) changed: \(String(describing: got)) vs \(value)")
+            } else if key.hasPrefix("\(Goal.customSize.rawValue)/") {
+                #expect(decisions, "\(key) decisions changed: \(String(describing: got)) vs \(value)")
+                if got.passThrough == nil && !got.missedTarget {
+                    #expect(got.bytes <= Self.targetBytes, "\(key) \(got.bytes) bytes exceed the target \(Self.targetBytes)")
+                }
+                if let have = measured.outputs[key], let original = originalSizes[fixture] {
+                    #expect(
+                        have.width <= original.width && have.height <= original.height,
+                        "\(key) \(have.width)×\(have.height) is larger than the original \(original.width)×\(original.height)")
+                    let skew = abs(have.width * original.height - have.height * original.width)
+                    #expect(skew <= max(original.width, original.height), "\(key) aspect ratio changed: \(have.width)×\(have.height)")
+                    #expect(have.ssim >= Self.targetSSIMFloor, "\(key) SSIM \(have.ssim) below \(Self.targetSSIMFloor)")
+                }
             } else {
                 #expect(decisions, "\(key) decisions changed: \(String(describing: got)) vs \(value)")
                 let deviation = Double(abs(got.bytes - value.bytes)) / Double(max(value.bytes, 1))

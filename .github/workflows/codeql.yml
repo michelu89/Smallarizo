@@ -80,6 +80,13 @@ jobs:
             build/vendor/rust-crates.json
           key: vendor-${{ runner.os }}-${{ hashFiles('Scripts/build-*.sh', 'Scripts/common.sh', 'Scripts/versions.env', 'Rust/oxipng-ffi/Cargo.lock', 'Rust/oxipng-ffi/Cargo.toml', 'Rust/oxipng-ffi/src/**') }}
 
+      - name: Resolve packages
+        run: >-
+          xcodebuild -resolvePackageDependencies
+          -project Smallarizo.xcodeproj
+          -scheme Smallarizo
+          -derivedDataPath build/codeql
+
       - name: Initialize CodeQL
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
@@ -92,9 +99,10 @@ jobs:
           -project Smallarizo.xcodeproj
           -scheme Smallarizo
           -configuration Debug
-          -destination 'platform=macOS,arch=arm64'
+          -destination 'generic/platform=macOS'
           -derivedDataPath build/codeql
-          ONLY_ACTIVE_ARCH=YES
+          -disableAutomaticPackageResolution
+          ONLY_ACTIVE_ARCH=NO
           ARCHS=arm64
           CODE_SIGNING_ALLOWED=NO
 

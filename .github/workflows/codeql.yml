@@ -19,13 +19,13 @@ concurrency:
 jobs:
   analyze:
     name: Analyze (Swift)
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 120
     permissions:
       contents: read
       security-events: write
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,10 +35,26 @@ jobs:
       - name: Add Rust target
         run: rustup target add x86_64-apple-darwin
 
+      - name: Restore cbindgen
+        id: cbindgen-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cargo/bin/cbindgen
+          key: cbindgen-${{ runner.os }}-${{ hashFiles('Scripts/versions.env') }}
+
       - name: Install cbindgen
+        if: steps.cbindgen-cache.outputs.cache-hit != 'true'
         run: |
           version=$(sed -n 's/^CBINDGEN_VERSION=//p' Scripts/versions.env)
           cargo install cbindgen --version "$version" --locked
+
+      - name: Restore third-party libraries
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            Vendor
+            Rust/oxipng-ffi/target
+          key: vendor-${{ runner.os }}-${{ hashFiles('Scripts/build-*.sh', 'Scripts/common.sh', 'Scripts/versions.env', 'Rust/oxipng-ffi/Cargo.lock', 'Rust/oxipng-ffi/Cargo.toml', 'Rust/oxipng-ffi/src/**') }}
 
       - name: Build third-party libraries
         run: /bin/zsh Scripts/build-all.sh

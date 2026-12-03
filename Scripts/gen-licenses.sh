@@ -55,9 +55,10 @@ for folder in sorted((root / "ThirdParty").iterdir()):
     version = (folder / "VERSION").read_text().strip() if (folder / "VERSION").exists() else "?"
     entries.append(entry(folder.name, version, spdx.get(folder.name, "?"), files))
 crates = root / "build" / "vendor" / "rust-crates.json"
-if crates.exists():
-    for c in json.loads(crates.read_text()):
-        entries.append(entry(f'{c["name"]} (Rust)', c["version"], c["license"], c["files"], c.get("authors", [])))
+if not crates.exists():
+    sys.exit(f"error: {crates} is missing; run Scripts/check-crate-licenses.py Rust/oxipng-ffi first")
+for c in json.loads(crates.read_text()):
+    entries.append(entry(f'{c["name"]} (Rust)', c["version"], c["license"], c["files"], c.get("authors", [])))
 out = root / "App" / "Resources" / "ThirdPartyLicenses.json"
 out.write_text(json.dumps(entries, ensure_ascii=False, indent=1))
 print(f"{len(entries)} components → {out}")

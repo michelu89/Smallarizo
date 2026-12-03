@@ -16,7 +16,9 @@ public enum QualityGuard {
         let longEdge = max(width, height)
         guard longEdge > maxSide else { return (max(width, 1), max(height, 1)) }
         let scale = Double(maxSide) / Double(longEdge)
-        return (max(1, Int((Double(width) * scale).rounded())), max(1, Int((Double(height) * scale).rounded())))
+        let scaledWidth: Int = Int((Double(width) * scale).rounded())
+        let scaledHeight: Int = Int((Double(height) * scale).rounded())
+        return (max(1, scaledWidth), max(1, scaledHeight))
     }
 
     public static func luma(of image: CGImage, width: Int, height: Int) -> LumaPlane? {

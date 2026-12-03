@@ -1,14 +1,22 @@
 name: CodeQL
 
 on:
-  pull_request:
-    branches:
-      - main
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "**/*.swift"
+      - "**/*.c"
+      - "**/*.cpp"
+      - "**/*.h"
+      - "**/*.rs"
+      - "Smallarizo.xcodeproj/**"
+      - ".github/workflows/codeql.yml"
   schedule:
-    - cron: '0 4 * * 1'
+    - cron: "0 4 * * 1"
 
 permissions: {}
 
@@ -20,7 +28,7 @@ jobs:
   analyze:
     name: Analyze (Swift)
     runs-on: macos-26
-    timeout-minutes: 120
+    timeout-minutes: 90
     permissions:
       contents: read
       security-events: write
@@ -32,32 +40,45 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Restore third-party libraries
+        id: vendor-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            Vendor
+            build/vendor/rust-crates.json
+          key: vendor-${{ runner.os }}-${{ hashFiles('Scripts/build-*.sh', 'Scripts/common.sh', 'Scripts/versions.env', 'Rust/oxipng-ffi/Cargo.lock', 'Rust/oxipng-ffi/Cargo.toml', 'Rust/oxipng-ffi/src/**') }}
+
       - name: Add Rust target
+        if: steps.vendor-cache.outputs.cache-hit != 'true'
         run: rustup target add x86_64-apple-darwin
 
       - name: Restore cbindgen
         id: cbindgen-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.vendor-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cargo/bin/cbindgen
           key: cbindgen-${{ runner.os }}-${{ hashFiles('Scripts/versions.env') }}
 
       - name: Install cbindgen
-        if: steps.cbindgen-cache.outputs.cache-hit != 'true'
+        if: steps.vendor-cache.outputs.cache-hit != 'true' && steps.cbindgen-cache.outputs.cache-hit != 'true'
         run: |
           version=$(sed -n 's/^CBINDGEN_VERSION=//p' Scripts/versions.env)
           cargo install cbindgen --version "$version" --locked
 
-      - name: Restore third-party libraries
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Build third-party libraries
+        if: steps.vendor-cache.outputs.cache-hit != 'true'
+        run: /bin/zsh Scripts/build-all.sh
+
+      - name: Save third-party libraries
+        if: steps.vendor-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             Vendor
-            Rust/oxipng-ffi/target
+            build/vendor/rust-crates.json
           key: vendor-${{ runner.os }}-${{ hashFiles('Scripts/build-*.sh', 'Scripts/common.sh', 'Scripts/versions.env', 'Rust/oxipng-ffi/Cargo.lock', 'Rust/oxipng-ffi/Cargo.toml', 'Rust/oxipng-ffi/src/**') }}
-
-      - name: Build third-party libraries
-        run: /bin/zsh Scripts/build-all.sh
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
@@ -70,8 +91,11 @@ jobs:
           xcodebuild build
           -project Smallarizo.xcodeproj
           -scheme Smallarizo
-          -destination 'platform=macOS'
+          -configuration Debug
+          -destination 'platform=macOS,arch=arm64'
           -derivedDataPath build/codeql
+          ONLY_ACTIVE_ARCH=YES
+          ARCHS=arm64
           CODE_SIGNING_ALLOWED=NO
 
       - name: Analyze

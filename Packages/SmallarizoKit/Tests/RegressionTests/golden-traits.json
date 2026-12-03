@@ -1,0 +1,380 @@
+{
+  "fixtures" : {
+    "alpha.png" : "1898d50aa314497166e6d8dce749edf313a18318c27ad9df143fb1c242e2f8f2",
+    "deep.png" : "94522f8c754c27e75a912a26720bdde05bcdf9dd2c8945b0c8519a7a43f3390c",
+    "doc.pdf" : "4410efdf5d4b1f4e6fedd81a67168d64bc9aaefdda0c327122491bb3ea18870a",
+    "drawing.svg" : "b47878a1ddc2a5ed88f38d6075fa132931d65e771cbbeecfd22273499e6a3cf3",
+    "graphic.bmp" : "bcf15b503f7375b29f42bd0ea3527665165862a67a36e0277fbf9ffca6eae7c8",
+    "graphic.png" : "8230ca4c8f7ecb92a01c314acdb9592c1a1aedb696fa62defa10b2acd4571227",
+    "photo.heic" : "c9e305d127822a34089162137c30ae7d7b0008a1cb74ca733c9b1262540da1bb",
+    "photo.jpg" : "a98b94ead62cefd973ae516aeecff18879603d4f4ff78683b9d090c60eb46f44",
+    "photo.png" : "6df910f099a3ec95d1f423d75dcd07ad2b3ff8591c4696bcdd3db70624688462",
+    "photo.tiff" : "53bb451366b0c9e40a6f4873ef5976959ffeff7f56cc162d7aa95451dff72f66",
+    "photo.webp" : "c61b31fcb965c84709f6b2f4f21c3c288611ac5ecfb73ff176b22304a56f2a7c",
+    "screenshot.png" : "b25e8c2ec68c89bd835281c8f90e43640a652fda9d759ac39ad3c1c51a574b9e",
+    "small.jpg" : "39896df11eb6a4029199a5a06a896d3a0797fac3b05c7c5d1d6d962a41f3e5bc",
+    "still.gif" : "70fa8acf5f663c021a1c7bcd8d4d23507151b7376da26b162dff2aba413e054b"
+  },
+  "outputs" : {
+    "auto\/alpha.png" : {
+      "height" : 500,
+      "ssim" : 1,
+      "width" : 500
+    },
+    "auto\/deep.png" : {
+      "height" : 400,
+      "ssim" : 0.9853737977713346,
+      "width" : 600
+    },
+    "auto\/graphic.bmp" : {
+      "height" : 400,
+      "ssim" : 0.9999564402659734,
+      "width" : 600
+    },
+    "auto\/graphic.png" : {
+      "height" : 600,
+      "ssim" : 0.9999643428845538,
+      "width" : 900
+    },
+    "auto\/photo.heic" : {
+      "height" : 900,
+      "ssim" : 0.9855375398066523,
+      "width" : 1200
+    },
+    "auto\/photo.jpg" : {
+      "height" : 1200,
+      "ssim" : 0.9867768677883456,
+      "width" : 1600
+    },
+    "auto\/photo.png" : {
+      "height" : 600,
+      "ssim" : 0.9853579310784737,
+      "width" : 900
+    },
+    "auto\/photo.tiff" : {
+      "height" : 600,
+      "ssim" : 0.9854360295664519,
+      "width" : 800
+    },
+    "auto\/photo.webp" : {
+      "height" : 900,
+      "ssim" : 0.9866155823438021,
+      "width" : 1200
+    },
+    "auto\/screenshot.png" : {
+      "height" : 900,
+      "ssim" : 0.9918762665978648,
+      "width" : 1440
+    },
+    "auto\/small.jpg" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "auto\/still.gif" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "customSize\/alpha.png" : {
+      "height" : 227,
+      "ssim" : 0.6886259452911615,
+      "width" : 227
+    },
+    "customSize\/deep.png" : {
+      "height" : 400,
+      "ssim" : 0.9853737977713346,
+      "width" : 600
+    },
+    "customSize\/graphic.bmp" : {
+      "height" : 400,
+      "ssim" : 0.9999564402659734,
+      "width" : 600
+    },
+    "customSize\/graphic.png" : {
+      "height" : 600,
+      "ssim" : 0.9999643428845538,
+      "width" : 900
+    },
+    "customSize\/photo.heic" : {
+      "height" : 547,
+      "ssim" : 0.6792619072436233,
+      "width" : 729
+    },
+    "customSize\/photo.jpg" : {
+      "height" : 573,
+      "ssim" : 0.7139994957272696,
+      "width" : 764
+    },
+    "customSize\/photo.png" : {
+      "height" : 474,
+      "ssim" : 0.6448252021146593,
+      "width" : 711
+    },
+    "customSize\/photo.tiff" : {
+      "height" : 504,
+      "ssim" : 0.6931533482732872,
+      "width" : 672
+    },
+    "customSize\/photo.webp" : {
+      "height" : 688,
+      "ssim" : 0.7927683007082275,
+      "width" : 918
+    },
+    "customSize\/screenshot.png" : {
+      "height" : 380,
+      "ssim" : 0.936718152593221,
+      "width" : 607
+    },
+    "customSize\/small.jpg" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "customSize\/still.gif" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "email5MB\/alpha.png" : {
+      "height" : 500,
+      "ssim" : 1,
+      "width" : 500
+    },
+    "email5MB\/deep.png" : {
+      "height" : 400,
+      "ssim" : 0.9853737977713346,
+      "width" : 600
+    },
+    "email5MB\/graphic.bmp" : {
+      "height" : 400,
+      "ssim" : 0.9999564402659734,
+      "width" : 600
+    },
+    "email5MB\/graphic.png" : {
+      "height" : 600,
+      "ssim" : 0.9999643428845538,
+      "width" : 900
+    },
+    "email5MB\/photo.heic" : {
+      "height" : 900,
+      "ssim" : 0.9864673619443541,
+      "width" : 1200
+    },
+    "email5MB\/photo.jpg" : {
+      "height" : 1200,
+      "ssim" : 0.9867768677883456,
+      "width" : 1600
+    },
+    "email5MB\/photo.png" : {
+      "height" : 600,
+      "ssim" : 0.9853579310784737,
+      "width" : 900
+    },
+    "email5MB\/photo.tiff" : {
+      "height" : 600,
+      "ssim" : 0.9854360295664519,
+      "width" : 800
+    },
+    "email5MB\/photo.webp" : {
+      "height" : 900,
+      "ssim" : 0.986194238963435,
+      "width" : 1200
+    },
+    "email5MB\/screenshot.png" : {
+      "height" : 900,
+      "ssim" : 0.9918762665978648,
+      "width" : 1440
+    },
+    "email5MB\/small.jpg" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "email5MB\/still.gif" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "messenger\/alpha.png" : {
+      "height" : 500,
+      "ssim" : 1,
+      "width" : 500
+    },
+    "messenger\/deep.png" : {
+      "height" : 400,
+      "ssim" : 0.9853737977713346,
+      "width" : 600
+    },
+    "messenger\/graphic.bmp" : {
+      "height" : 400,
+      "ssim" : 0.9999564402659734,
+      "width" : 600
+    },
+    "messenger\/graphic.png" : {
+      "height" : 600,
+      "ssim" : 0.9999643428845538,
+      "width" : 900
+    },
+    "messenger\/photo.heic" : {
+      "height" : 900,
+      "ssim" : 0.9864673619443541,
+      "width" : 1200
+    },
+    "messenger\/photo.jpg" : {
+      "height" : 1200,
+      "ssim" : 0.9867768677883456,
+      "width" : 1600
+    },
+    "messenger\/photo.png" : {
+      "height" : 600,
+      "ssim" : 0.9853579310784737,
+      "width" : 900
+    },
+    "messenger\/photo.tiff" : {
+      "height" : 600,
+      "ssim" : 0.9854360295664519,
+      "width" : 800
+    },
+    "messenger\/photo.webp" : {
+      "height" : 900,
+      "ssim" : 0.986194238963435,
+      "width" : 1200
+    },
+    "messenger\/screenshot.png" : {
+      "height" : 450,
+      "ssim" : 0.9737728718704602,
+      "width" : 720
+    },
+    "messenger\/small.jpg" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "messenger\/still.gif" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "portal2MB\/alpha.png" : {
+      "height" : 500,
+      "ssim" : 1,
+      "width" : 500
+    },
+    "portal2MB\/deep.png" : {
+      "height" : 400,
+      "ssim" : 0.9853737977713346,
+      "width" : 600
+    },
+    "portal2MB\/graphic.bmp" : {
+      "height" : 400,
+      "ssim" : 0.9999564402659734,
+      "width" : 600
+    },
+    "portal2MB\/graphic.png" : {
+      "height" : 600,
+      "ssim" : 0.9999643428845538,
+      "width" : 900
+    },
+    "portal2MB\/photo.heic" : {
+      "height" : 900,
+      "ssim" : 0.9864673619443541,
+      "width" : 1200
+    },
+    "portal2MB\/photo.jpg" : {
+      "height" : 1200,
+      "ssim" : 0.9867768677883456,
+      "width" : 1600
+    },
+    "portal2MB\/photo.png" : {
+      "height" : 600,
+      "ssim" : 0.9853579310784737,
+      "width" : 900
+    },
+    "portal2MB\/photo.tiff" : {
+      "height" : 600,
+      "ssim" : 0.9854360295664519,
+      "width" : 800
+    },
+    "portal2MB\/photo.webp" : {
+      "height" : 900,
+      "ssim" : 0.986194238963435,
+      "width" : 1200
+    },
+    "portal2MB\/screenshot.png" : {
+      "height" : 900,
+      "ssim" : 0.9918762665978648,
+      "width" : 1440
+    },
+    "portal2MB\/small.jpg" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "portal2MB\/still.gif" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    },
+    "smallest\/alpha.png" : {
+      "height" : 500,
+      "ssim" : 1,
+      "width" : 500
+    },
+    "smallest\/deep.png" : {
+      "height" : 400,
+      "ssim" : 0.9527167454394202,
+      "width" : 600
+    },
+    "smallest\/graphic.bmp" : {
+      "height" : 400,
+      "ssim" : 0.9999564402659734,
+      "width" : 600
+    },
+    "smallest\/graphic.png" : {
+      "height" : 600,
+      "ssim" : 0.9999643428845538,
+      "width" : 900
+    },
+    "smallest\/photo.heic" : {
+      "height" : 900,
+      "ssim" : 0.9542025866891587,
+      "width" : 1200
+    },
+    "smallest\/photo.jpg" : {
+      "height" : 1200,
+      "ssim" : 0.9527790366482046,
+      "width" : 1600
+    },
+    "smallest\/photo.png" : {
+      "height" : 600,
+      "ssim" : 0.9525035832694283,
+      "width" : 900
+    },
+    "smallest\/photo.tiff" : {
+      "height" : 600,
+      "ssim" : 0.9525873730088273,
+      "width" : 800
+    },
+    "smallest\/photo.webp" : {
+      "height" : 900,
+      "ssim" : 0.9502269789578955,
+      "width" : 1200
+    },
+    "smallest\/screenshot.png" : {
+      "height" : 450,
+      "ssim" : 0.9737728718704602,
+      "width" : 720
+    },
+    "smallest\/small.jpg" : {
+      "height" : 300,
+      "ssim" : 0.9974409241661429,
+      "width" : 400
+    },
+    "smallest\/still.gif" : {
+      "height" : 300,
+      "ssim" : 1,
+      "width" : 400
+    }
+  }
+}

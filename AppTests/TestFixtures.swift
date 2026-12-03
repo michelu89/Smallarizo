@@ -86,8 +86,10 @@ enum Fixtures {
         return url
     }
 
+    static let timeoutScale: Double = Double(ProcessInfo.processInfo.environment["SMALLARIZO_TEST_TIMEOUT_SCALE"] ?? "") ?? 1
+
     static func waitUntil(_ timeout: Duration = .seconds(30), _ condition: @MainActor () -> Bool) async -> Bool {
-        let deadline = ContinuousClock.now + timeout
+        let deadline = ContinuousClock.now + timeout * timeoutScale
         while ContinuousClock.now < deadline {
             if condition() { return true }
             try? await Task.sleep(for: .milliseconds(50))

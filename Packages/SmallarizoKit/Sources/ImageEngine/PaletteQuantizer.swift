@@ -126,10 +126,11 @@ public enum PaletteQuantizer {
         for key in 0..<binCount where counts[key] > 0 {
             let n = Float(counts[key])
             let base = key * 4
-            entries.append(
-                Entry(
-                    r: Float(sums[base]) / n, g: Float(sums[base + 1]) / n, b: Float(sums[base + 2]) / n, a: Float(sums[base + 3]) / n,
-                    weight: n))
+            let r: Float = Float(sums[base]) / n
+            let g: Float = Float(sums[base + 1]) / n
+            let b: Float = Float(sums[base + 2]) / n
+            let a: Float = Float(sums[base + 3]) / n
+            entries.append(Entry(r: r, g: g, b: b, a: a, weight: n))
         }
         return entries
     }
